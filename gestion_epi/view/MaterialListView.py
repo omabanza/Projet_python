@@ -1,5 +1,5 @@
 '''!
-@author: Gatlin.A
+@author: Gatlin
 @version: 20261120
 '''
 
@@ -47,6 +47,7 @@ class MaterialListView(QWidget):
         self.__grid = QTableWidget()
         self.__grid.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.__grid.verticalHeader().setVisible(False)
+        self.__grid.setAlternatingRowColors(True)
 
         # Boutons
         self.__butSearch = QPushButton("Rechercher")

@@ -1,0 +1,20 @@
+TESTS DU PROJET (depuis le dossier gestion_epi/)
+
+Tout lancer :
+    python3 -m unittest discover -s tests -t .
+Un seul fichier :
+    python3 -m unittest tests.test_Xml_edge -v
+
+Contenu :
+ test_Model, test_ModelApi, test_ModelApi_edge ........ classe Model et son accès API
+ test_Manufacturer .................................... classe Manufacturer et son accès API
+ test_MaterialSheet, test_MaterialSheet_edge .......... fiche de vie (HTML)
+ test_MaterialList, test_MaterialList_edge ............ liste de matériel (critères, HTML)
+ test_Xml, test_Xml_edge .............................. export / import XML
+ test_Controllers ..................................... logique des contrôleurs (API simulée)
+ test_integration_fake_api ............................ code réel + fausse API lancée toute seule
+ test_Style ........................................... feuille de style
+ test_views_gui ....................................... fenêtres PyQt5 (ignoré si PyQt5 absent)
+
+Outils : helpers.py (fausse API sur un port libre), fake_api.py (à lancer à la main
+avec "python3 tests/fake_api.py" pour essayer l'application sans serveur PHP).

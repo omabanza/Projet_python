@@ -51,6 +51,7 @@ class ManufacturerView(QMainWindow):
         self.__grid.setColumnCount(3)
         self.__grid.setHorizontalHeaderLabels(["numéro", "nom", "Nom court"])
         self.__grid.verticalHeader().setVisible(False)
+        self.__grid.setAlternatingRowColors(True)
         
         '''
         self.__grid = QWidget()

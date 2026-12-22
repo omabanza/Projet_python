@@ -110,6 +110,8 @@ class Handler(BaseHTTPRequestHandler):
         route, rid, query = self._parse()
         if route not in DATA or rid is None:
             return self._send(404, {"message": "Not Found"})
+        if not any(i.get("id") == rid for i in DATA[route]):
+            return self._send(404, {"message": "Not Found"})
         DATA[route] = [i for i in DATA[route] if i.get("id") != rid]
         self._send(200, {})
 

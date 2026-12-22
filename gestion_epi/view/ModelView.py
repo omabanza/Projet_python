@@ -1,5 +1,5 @@
 '''!
-@author: Gatlin.A
+@author: Gatlin
 @version: 20261120
 '''
 
@@ -41,6 +41,7 @@ class ModelView(QMainWindow):
         self.__grid.setHorizontalHeaderLabels(
             ["Numéro", "Nom", "Durée de vie", "CE", "Fabricant", "Type"])
         self.__grid.verticalHeader().setVisible(False)
+        self.__grid.setAlternatingRowColors(True)
 
         self.show()
 

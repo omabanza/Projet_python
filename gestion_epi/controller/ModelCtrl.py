@@ -1,5 +1,5 @@
 '''!
-@author: Gatlin.A
+@author: Gatlin
 @version: 20261120
 '''
 

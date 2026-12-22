@@ -31,39 +31,50 @@ class MaterialSheet():
     def __yesNo(value) -> str:
         return "Oui" if str(value).lower() in ("1", "true") else "Non"
 
+    @staticmethod
+    def __row(label:str, value:str) -> str:
+        return ("<tr><th align='left' bgcolor='#e8eefc' width='35%'>" + label
+                + "</th><td>" + value + "</td></tr>")
+
     def toHtml(self) -> str:
         '''!
         @return: la fiche de vie au format HTML
         '''
         t = MaterialSheet.__txt
         yn = MaterialSheet.__yesNo
+        row = MaterialSheet.__row
         m, mod = self.__material, self.__model
 
-        html = "<h1>Fiche de vie du matériel n° " + t(m.get("id")) + "</h1>"
-        html += "<h2>Identification</h2><table border='1' cellpadding='4'>"
-        html += "<tr><td>Type</td><td>" + t(self.__type.get("name")) + "</td></tr>"
-        html += "<tr><td>Fabricant</td><td>" + t(self.__manufacturer.get("name")) + "</td></tr>"
-        html += "<tr><td>Modèle</td><td>" + t(mod.get("name")) + "</td></tr>"
-        html += "<tr><td>Durée de vie</td><td>" + t(mod.get("life_time")) + "</td></tr>"
-        html += "<tr><td>Marquage CE</td><td>" + yn(mod.get("ce")) + "</td></tr>"
-        html += "<tr><td>Marquage</td><td>" + t(m.get("marking")) + "</td></tr>"
-        html += "<tr><td>Signe distinctif</td><td>" + t(m.get("distinctive_sign")) + "</td></tr>"
-        html += "<tr><td>Date de fabrication</td><td>" + t(m.get("date")) + "</td></tr>"
-        html += "<tr><td>Date d'acquisition</td><td>" + t(m.get("acquisition_date")) + "</td></tr>"
-        html += "<tr><td>Date de mise en service</td><td>" + t(m.get("service_date")) + "</td></tr>"
-        html += "<tr><td>Numéro de lot</td><td>" + t(m.get("group_number")) + "</td></tr>"
-        html += "<tr><td>Perdu</td><td>" + yn(m.get("is_lost")) + "</td></tr>"
-        html += "<tr><td>Réformé</td><td>" + yn(m.get("is_reformed")) + "</td></tr>"
+        html = "<style>h1, h2 { color: #1e3a8a; }</style>"
+        html += "<h1>Fiche de vie du matériel n° " + t(m.get("id")) + "</h1>"
+        html += "<h2>Identification</h2>"
+        html += "<table border='1' cellpadding='6' cellspacing='0' width='100%'>"
+        html += row("Type", t(self.__type.get("name")))
+        html += row("Fabricant", t(self.__manufacturer.get("name")))
+        html += row("Modèle", t(mod.get("name")))
+        html += row("Durée de vie", t(mod.get("life_time")))
+        html += row("Marquage CE", yn(mod.get("ce")))
+        html += row("Marquage", t(m.get("marking")))
+        html += row("Signe distinctif", t(m.get("distinctive_sign")))
+        html += row("Date de fabrication", t(m.get("date")))
+        html += row("Date d'acquisition", t(m.get("acquisition_date")))
+        html += row("Date de mise en service", t(m.get("service_date")))
+        html += row("Numéro de lot", t(m.get("group_number")))
+        html += row("Perdu", yn(m.get("is_lost")))
+        html += row("Réformé", yn(m.get("is_reformed")))
         html += "</table>"
 
         html += "<h2>Contrôles périodiques</h2>"
         if not self.__controls:
             html += "<p>Aucun contrôle enregistré.</p>"
         else:
-            html += "<table border='1' cellpadding='4'>"
-            html += "<tr><th>Date</th><th>Rapport</th><th>Exceptionnel</th></tr>"
-            for c in self.__controls:
-                html += ("<tr><td>" + t(c.get("date")) + "</td><td>" + t(c.get("report"))
-                         + "</td><td>" + yn(c.get("is_exceptional")) + "</td></tr>")
+            html += "<table border='1' cellpadding='6' cellspacing='0' width='100%'><tr>"
+            for h in ("Date", "Rapport", "Exceptionnel"):
+                html += "<th bgcolor='#1e3a8a'><font color='#ffffff'>" + h + "</font></th>"
+            html += "</tr>"
+            for i, c in enumerate(self.__controls):
+                bg = " bgcolor='#eef2ff'" if i % 2 else ""
+                html += ("<tr><td" + bg + ">" + t(c.get("date")) + "</td><td" + bg + ">" + t(c.get("report"))
+                         + "</td><td" + bg + ">" + yn(c.get("is_exceptional")) + "</td></tr>")
             html += "</table>"
         return html

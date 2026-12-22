@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import QMainWindow, QMenuBar, QMenu
 from PyQt5.Qt import QIcon
 
 from controller.MainCtrl import MainCtrl
+from view.Style import applyStyle
 
 
 class MainView(QMainWindow):
@@ -16,9 +17,11 @@ class MainView(QMainWindow):
     def __init__(self, ctrl:MainCtrl):
         super().__init__()
         self.__ctrl = ctrl
+        applyStyle()
 
         self.setWindowTitle(MainView.TITRE_FENETRE)
         self.setWindowIcon(QIcon("icons/epi.png"))
+        self.resize(900, 500)
 
         # Barre de menus
         self.__menub = QMenuBar()

@@ -1,5 +1,5 @@
 '''!
-@author: Gatlin.A
+@author: Gatlin
 @version: 20261120
 '''
 
@@ -86,17 +86,19 @@ class MaterialList():
         @param criteria_text: description des critères, imprimée sous le titre
         @return: la liste au format HTML pour impression
         '''
-        html = "<h1>Liste du matériel</h1>"
+        html = "<style>h1 { color: #1e3a8a; }</style>"
+        html += "<h1>Liste du matériel</h1>"
         html += "<p>Édité le " + datetime.now().strftime("%d/%m/%Y") + "</p>"
         html += "<p>Critères : " + (escape(criteria_text) if criteria_text else "aucun (liste complète)") + "</p>"
         if not self.__materials:
             return html + "<p>Aucun matériel ne correspond.</p>"
-        html += "<table border='1' cellpadding='4' cellspacing='0' width='100%'><tr>"
+        html += "<table border='1' cellpadding='6' cellspacing='0' width='100%'><tr>"
         for h in MaterialList.HEADERS:
-            html += "<th>" + escape(h) + "</th>"
+            html += "<th bgcolor='#1e3a8a'><font color='#ffffff'>" + escape(h) + "</font></th>"
         html += "</tr>"
-        for row in self.getRows():
-            html += "<tr>" + "".join("<td>" + escape(c) + "</td>" for c in row) + "</tr>"
+        for i, row in enumerate(self.getRows()):
+            bg = " bgcolor='#eef2ff'" if i % 2 else ""
+            html += "<tr>" + "".join("<td" + bg + ">" + escape(c) + "</td>" for c in row) + "</tr>"
         html += "</table>"
         html += "<p>" + str(self.count()) + " matériel(s)</p>"
         return html
